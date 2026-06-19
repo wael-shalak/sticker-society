@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kefraya Stickers Society</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader-content">
+            <img src="logo.jpg" alt="Kefraya Stickers Society Logo" class="loader-logo">
+            <div class="loader-bar"><span></span></div>
+            <p class="loader-text">Peeling off awesome stickers...</p>
+        </div>
+    </div>
+
+    <div class="floating-stickers-container" id="floating-stickers"></div>
+
+    <div id="login-view" class="auth-container hidden">
+        <div class="auth-card">
+            <img src="logo.jpg" alt="Kefraya Logo" class="auth-logo">
+            <h2>Welcome to the Society</h2>
+            <p>Enter credentials to access elite sticker chambers</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username"><i class="fa-solid fa-user"></i> Username</label>
+                    <input type="text" id="username" required placeholder="e.g., admin">
+                </div>
+                <div class="form-group">
+                    <label for="password"><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+                <div id="login-error" class="error-message hidden"></div>
+                <button type="submit" class="btn btn-primary btn-block">Unlock Access 🔥</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="main-app" class="hidden">
+        
+        <header class="main-header">
+            <div class="nav-container">
+                <a href="#home" class="logo-area link-trigger">
+                    <img src="logo.jpg" alt="Kefraya Logo" class="nav-logo">
+                    <span class="logo-text">Kefraya <span class="text-gradient">Society</span></span>
+                </a>
+                <nav class="nav-menu" id="nav-menu">
+                    <a href="#home" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a>
+                    <a href="#gallery" class="nav-link"><i class="fa-solid fa-images"></i> Gallery</a>
+                    <a href="#submit" class="nav-link"><i class="fa-solid fa-wand-magic-sparkles"></i> Submit Idea</a>
+                    <a href="#contact" class="nav-link"><i class="fa-solid fa-paper-plane"></i> Contact</a>
+                    <button id="theme-toggle" class="theme-btn"><i class="fa-solid fa-moon"></i></button>
+                    <button id="logout-btn" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i></button>
+                </nav>
+                <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </header>
+
+        <main class="content-wrapper">
+
+            <section id="home-view" class="page-view">
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <span class="badge">🔥 The Elite Hub</span>
+                        <h1>Kefraya Stickers Society</h1>
+                        <p class="subtitle">A community of elite creators dedicated to producing the funniest, most creative, and most memorable WhatsApp stickers.</p>
+                        <div class="hero-btns">
+                            <a href="#submit" class="btn btn-primary">Submit Your Sticker Idea <i class="fa-solid fa-arrow-right"></i></a>
+                            <a href="https://chat.whatsapp.com/" target="_blank" class="btn btn-whatsapp">Join Our WhatsApp Community <i class="fa-brands fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div class="hero-image-wrapper">
+                        <img src="logo.jpg" alt="Kefraya Logo" class="hero-logo-img">
+                    </div>
+                </div>
+
+                <div class="random-showcase-bar">
+                    <h3>🎲 Lucky Sticker Spark of the Moment:</h3>
+                    <div id="random-sticker-box" class="random-box"></div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="icon-box blue-bg"><i class="fa-solid fa-users"></i></div>
+                        <h3>Who We Are</h3>
+                        <p>We are a highly synchronized global collective of meme architects, visual satirists, and digital art preservationists who treat chat boxes as our personal museum canvases.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="icon-box purple-bg"><i class="fa-solid fa-bullseye"></i></div>
+                        <h3>Our Mission</h3>
+                        <p>To completely eradicate boring messaging interactions. We build custom expressive weaponries that amplify sarcasm, humor, and joy at lightning speeds.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="icon-box green-bg"><i class="fa-solid fa-lightbulb"></i></div>
+                        <h3>Our Creativity</h3>
+                        <p>No framework is too obscure, no local meme is too niche. Our creative sandbox thrives on pushing internet humor boundaries into pristine cut-out shapes.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="icon-box pink-bg"><i class="fa-solid fa-masks-theater"></i></div>
+                        <h3>Our Sticker Culture</h3>
+                        <p>We believe a single sticker can communicate emotions that thousands of characters fail to convey. It is modern hieroglyphics crafted with pure wit.</p>
+                    </div>
+                </div>
+
+                <div class="stats-dashboard">
+                    <div class="stat-counter-card">
+                        <div class="counter-num" data-target="1420">0</div>
+                        <p>Sticker Creators</p>
+                    </div>
+                    <div class="stat-counter-card">
+                        <div class="counter-num" data-target="89400">0</div>
+                        <p>Sticker Ideas Submitted</p>
+                    </div>
+                    <div class="stat-counter-card">
+                        <div class="counter-num" data-target="250000">0</div>
+                        <p>Total Stickers Created</p>
+                    </div>
+                </div>
+
+                <div class="featured-preview">
+                    <h2 class="section-title">🔥 Trending Masterpieces</h2>
+                    <div class="featured-grid" id="featured-grid-container"></div>
+                </div>
+
+                <div class="testimonials-section">
+                    <h2 class="section-title">What the Community Says</h2>
+                    <div class="testimonials-grid">
+                        <div class="testimonial-card">
+                            <p class="test-text">"Ever since I started using Kefraya stickers, my group chats look forward to my replies. Truly an elite society of meme geniuses!"</p>
+                            <div class="test-user">
+                                <strong>Alex K.</strong>
+                                <span>Group Chat General</span>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <p class="test-text">"Submitting ideas is smooth, and seeing the team bring wild concepts to life as clean transparent WhatsApp stickers is pure art."</p>
+                            <div class="test-user">
+                                <strong>Mariana R.</strong>
+                                <span>Sticker Cult Member</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-section">
+                    <h2 class="section-title">Frequently Answered Paradoxes</h2>
+                    <div class="faq-container">
+                        <div class="faq-item">
+                            <div class="faq-question">How do I export these to WhatsApp? <i class="fa-solid fa-chevron-down"></i></div>
+                            <div class="faq-answer"><p>Simply join our official WhatsApp Community channel via the links provided to directly access and save the latest sticker packs instantly!</p></div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question">Can I submit copyright-protected content? <i class="fa-solid fa-chevron-down"></i></div>
+                            <div class="faq-answer"><p>We highly prefer user-generated expressions, public domain templates, and transformative parody works. Our moderation queue screens all entries carefully.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="gallery-view" class="page-view hidden">
+                <div class="gallery-header">
+                    <h2>Society Vault: Top 100 Stickers</h2>
+                    <p>Browse through the definitive curated catalog of stickers created by our elite members.</p>
+                    
+                    <div class="filter-controls-box">
+                        <div class="search-bar-wrapper">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="gallery-search" placeholder="Search stickers by ID or tag words...">
+                        </div>
+                        <div class="filter-tabs">
+                            <button class="filter-btn active" data-category="all">All Packs</button>
+                            <button class="filter-btn" data-category="trending">Trending</button>
+                            <button class="filter-btn" data-category="reactions">Reactions</button>
+                            <button class="filter-btn" data-category="memes">Meme Classics</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-grid" id="main-sticker-gallery-grid">
+                    </div>
+            </section>
+
+            <section id="submit-view" class="page-view hidden">
+                <div class="submission-layout">
+                    <div class="form-intro">
+                        <h2>Forge Your Concept</h2>
+                        <p>Have an idea that could redefine online communication? Feed it to our database. Approved submissions get translated into high-definition digital transparency sticker artifacts.</p>
+                        <div class="info-graphics-panel">
+                            <div class="step-line"><i class="fa-solid fa-1"></i> <p>Fill name and thematic details</p></div>
+                            <div class="step-line"><i class="fa-solid fa-2"></i> <p>Upload raw imagery (PNG/JPG)</p></div>
+                            <div class="step-line"><i class="fa-solid fa-3"></i> <p>Pass Firestore Moderation Queue</p></div>
+                        </div>
+                    </div>
+
+                    <div class="form-container-card">
+                        <form id="sticker-upload-form">
+                            <div class="form-group">
+                                <label for="submitter-name">Your Creative Name</label>
+                                <input type="text" id="submitter-name" required placeholder="e.g., MemeLord99">
+                            </div>
+                            <div class="form-group">
+                                <label for="sticker-title">Sticker Concept Title</label>
+                                <input type="text" id="sticker-title" required placeholder="e.g., Sarcastic Grin Face">
+                            </div>
+                            <div class="form-group">
+                                <label for="sticker-desc">Concept Description / Context</label>
+                                <textarea id="sticker-desc" rows="3" required placeholder="Describe when or why someone would text this sticker..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Upload Concept Art / Source Image</label>
+                                <div class="upload-dropzone" id="dropzone">
+                                    <input type="file" id="sticker-file-input" accept="image/*" required class="file-hidden-input">
+                                    <div class="dropzone-prompt">
+                                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                                        <p>Drag & drop or <span>browse your files</span></p>
+                                        <small>Supports JPEG, PNG up to 5MB</small>
+                                    </div>
+                                    <div class="preview-zone hidden" id="file-preview-zone">
+                                        <img src="" alt="Preview" id="img-render-preview">
+                                        <button type="button" id="remove-img-btn" class="remove-btn"><i class="fa-solid fa-trash"></i> Change</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Broadcast to Firestore Queue 🚀</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="moderation-queue-wrapper">
+                    <h3>📡 Live Firestore Moderation Queue Tracking</h3>
+                    <p class="queue-subtitle">Below are submissions currently awaiting community verification.</p>
+                    <div class="queue-grid" id="live-moderation-queue">
+                        </div>
+                </div>
+            </section>
+
+            <section id="contact-view" class="page-view hidden">
+                <div class="contact-grid-main">
+                    <div class="contact-details-panel">
+                        <h2>Get In Touch</h2>
+                        <p>Need custom sticker packs for business branding, corporate events, or have systemic inquiries about our society framework?</p>
+                        
+                        <div class="contact-info-strip">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <h4>Headquarters Base</h4>
+                                <p>Kefraya Valley Digital Center, Area 42</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-strip">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <h4>Electronic Mail</h4>
+                                <p>ops@kefrayastickersociety.org</p>
+                            </div>
+                        </div>
+
+                        <div class="social-links-container">
+                            <h4>Follow the Movement</h4>
+                            <div class="social-buttons">
+                                <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#" class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
+                                <a href="#" class="social-icon"><i class="fa-brands fa-x-twitter"></i></a>
+                                <a href="#" class="social-icon"><i class="fa-brands fa-discord"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="whatsapp-cta-block">
+                            <p>Direct immediate access route:</p>
+                            <a href="https://chat.whatsapp.com/" target="_blank" class="btn btn-whatsapp btn-block text-center">
+                                <i class="fa-brands fa-whatsapp"></i> Join Our WhatsApp Community
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-panel">
+                        <h3>Send An Encrypted Transmission</h3>
+                        <form id="contact-message-form">
+                            <div class="form-group">
+                                <label>Your Name</label>
+                                <input type="text" required placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label>Your Email Address</label>
+                                <input type="email" required placeholder="john@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Message Payload</label>
+                                <textarea rows="5" required placeholder="Type your detailed message here..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-secondary">Dispatch Transmission <i class="fa-solid fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="main-footer">
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <img src="logo.jpg" alt="Kefraya Logo" class="footer-logo">
+                    <div>
+                        <h3>Kefraya Stickers Society</h3>
+                        <p>Elevating global laughter templates since inception.</p>
+                    </div>
+                </div>
+                <div class="footer-copy">
+                    &copy; 2026 Kefraya Stickers Society. Engineered for fun interaction. All rights reserved.
+                </div>
+            </div>
+        </footer>
+
+        <button id="scroll-to-top" class="scroll-to-top-btn"><i class="fa-solid fa-chevron-up"></i></button>
+    </div>
+
+    <script src="firebase.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
